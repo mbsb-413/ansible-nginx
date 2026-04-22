@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hello World - Ansible NGINX</title>
+</head>
+<body>
+  <h1>NGiNX</h1>
+  <table>
+    <tr><td>Web Server name:</td><td>{{ item.web_server_name }}</td></tr>
+    <tr><td>Server name:</td><td>{{ ansible_hostname }}</td></tr>
+    <tr><td>Server address:</td><td>{{ ansible_default_ipv4.address }}</td></tr>
+  </table>
+</body>
+</html>

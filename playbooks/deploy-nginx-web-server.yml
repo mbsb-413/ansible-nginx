@@ -1,0 +1,55 @@
+---
+- name: Install NGINX and configure a simple web server
+  hosts: all
+  collections:
+    - nginxinc.nginx_core
+  tasks:
+    - name: Установить Nginx
+      ansible.builtin.include_role:
+        name: nginx
+
+    - name: Настроить Nginx (виртуальные хосты + шаблоны)
+      ansible.builtin.include_role:
+        name: nginx_config
+      vars:
+        nginx_config_html_demo_template_enable: true
+        nginx_config_html_demo_template:
+          - template_file: www/index.html.j2
+            deployment_location: /usr/share/nginx/html/index.html
+            web_server_name: Ansible NGINX collection
+
+          - template_file: www/mypage.html.j2
+            deployment_location: /usr/share/nginx/html/mypage.html
+            username: 'Ivanov Ivan Ivanovich'
+
+        nginx_config_http_template_enable: true
+        nginx_config_http_template:
+          - config:
+              servers:
+                - core:
+                    listen:
+                      - port: 80
+                    root: /usr/share/nginx/html
+                    server_name: localhost
+                  log:
+                    access:
+                      - path: /var/log/nginx/access.log
+                        format: main
+                  locations:
+                    - location: /
+                      core:
+                        index: index.html
+
+                - core:
+                    listen:
+                      - port: 8080
+                    root: /usr/share/nginx/html
+                    server_name: mynginx
+                  log:
+                    access:
+                      - path: /var/log/nginx/access.log
+                        format: main
+                  locations:
+                    - location: /
+                      core:
+                        index: mypage.html

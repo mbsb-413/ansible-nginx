@@ -1,0 +1,10 @@
+---
+# Плейбук: установка Nginx через коллекцию nginxinc.nginx_core
+- name: Install NGINX
+  hosts: all
+  collections:
+    - nginxinc.nginx_core
+  tasks:
+    - name: Установить Nginx
+      ansible.builtin.include_role:
+        name: nginx

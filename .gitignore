@@ -1,0 +1,13 @@
+# Ansible артефакты
+*.retry
+.ansible/
+
+# Временные файлы
+*.swp
+*.swo
+*~
+
+
+*.pem
+id_rsa
+id_ed25519
